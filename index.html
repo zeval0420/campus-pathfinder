@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Navigator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <header id="topbar" style="transition: left 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);">
+    <img src="logo.png" alt="Logo" class="logo-icon" />
+    <h1>PSHS-IRC Campus Map</h1>
+    <div class="topbar-pill graph-toggle-btn" id="graph-toggle" title="Toggle Developer Graph View">
+      <div class="status-dot" id="graph-status-dot"></div>
+      <span id="graph-toggle-text">Bare Map</span>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <div id="main">
+
+    <aside id="algo-sidebar" class="hidden-panel">
+      <div class="panel-section-label">Dijkstra Visualizer</div>
+      <div id="algo-log"></div>
+    </aside>
+
+    <div id="map-scroll">
+      <div id="map-container">
+        <img id="campus-map" alt="Campus Map" draggable="false" />
+
+        <!-- LOCATION MARKERS -->
+        <div id="start-marker" class="marker-wrapper marker-start">
+          <svg viewBox="0 0 24 36">
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 9 12 24 12 24s12-15 12-24c0-6.627-5.373-12-12-12z" />
+            <circle cx="12" cy="12" r="5" fill="white" />
+          </svg>
+        </div>
+        <div id="end-marker" class="marker-wrapper marker-end">
+          <svg viewBox="0 0 24 36">
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 9 12 24 12 24s12-15 12-24c0-6.627-5.373-12-12-12z" />
+            <circle cx="12" cy="12" r="5" fill="white" />
+          </svg>
+        </div>
+
+        <!-- nodes injected here -->
+      </div>
+    </div>
+
+    <!-- MAP CONTROLS -->
+    <div id="map-controls" class="map-controls">
+      <button id="zoom-in-btn" class="control-btn" title="Zoom In">+</button>
+      <button id="zoom-out-btn" class="control-btn" title="Zoom Out">−</button>
+      <button id="home-btn" class="control-btn" title="Reset View">⌂</button>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar">
+      <div>
+        <div class="panel-section-label">Plan Route</div>
+        <div class="route-block">
+
+          <div>
+            <div class="select-wrapper">
+              <span class="marker-dot dot-start"></span>
+              <input type="text" class="search-input" id="start-input" placeholder="Start location"
+                autocomplete="off" />
+              <span class="dropdown-icon">▼</span>
+              <div class="dropdown-menu" id="start-dropdown"></div>
+            </div>
+          </div>
+
+          <div class="connector-line"></div>
+
+          <div>
+            <div class="select-wrapper">
+              <span class="marker-dot dot-end"></span>
+              <input type="text" class="search-input" id="end-input" placeholder="End location" autocomplete="off" />
+              <span class="dropdown-icon">▼</span>
+              <div class="dropdown-menu" id="end-dropdown"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <button id="find-btn" disabled>Find Paths</button>
+
+      <div id="route-results"></div>
+
+      <div class="legend">
+        <div class="panel-section-label">Map Instructions</div>
+        <div class="legend-item"
+          style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; color: var(--text);">
+          <div>1. <strong>Click anywhere</strong> on the map to set Start / End markers.</div>
+          <div>2. <strong>Search</strong> for specific buildings using the inputs above.</div>
+          <div>3. <strong>Drag markers</strong> to fine-tune your selection.</div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <!-- â”€â”€ JavaScript Modules (loaded in dependency order) â”€â”€ -->
+  <script src="data.js"></script> <!-- Graph data: BUILDINGS, INTERSECTIONS, EDGES -->
+  <script src="state.js"></script> <!-- Global state variables & DOM references -->
+  <script src="utils.js"></script> <!-- Shared utility functions -->
+  <script src="map.js"></script> <!-- Pan, zoom, transform, centerMap -->
+  <script src="nodes.js"></script> <!-- Node DOM building -->
+  <script src="search.js"></script> <!-- Search dropdown setup -->
+  <script src="selection.js"></script> <!-- Node selection, badges, markers -->
+  <script src="markers.js"></script> <!-- Marker drag & snap -->
+  <script src="pathfinding.js"></script> <!-- Algorithms: Dijkstra, Yen's K-shortest -->
+  <script src="rendering.js"></script> <!-- Path drawing & route cards -->
+  <script src="graph-view.js"></script> <!-- Graph toggle, image switching, visual Dijkstra -->
+  <script src="edges.js"></script> <!-- Edge creation & rendering -->
+  <script src="editor.js"></script> <!-- Dev edit mode -->
+  <script src="app.js"></script> <!-- Main initialisation (must be last) -->
+
+</body>
+
+</html>
